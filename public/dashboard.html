@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="dash.css">
+</head>
+
+<body>
+
+<!-- 🔝 Header -->
+<div class="header">
+  <h2>🚀 User Detials</h2>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<!-- 📦 Main Section -->
+<div class="main-container">
+
+  <!-- 👤 User Card -->
+  <div class="card">
+
+    <div class="info">
+      <span class="label">Username</span>
+      <span class="value" id="username"></span>
+    </div>
+
+    <div class="info">
+      <span class="label">Email</span>
+      <span class="value" id="email"></span>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 📊 Activity Logs -->
+<div class="insight-box">
+  <h3>📊 Activity Logs</h3>
+  <div id="logContainer" class="log-grid"></div>
+</div>
+
+<!-- 🧠 Analysis -->
+<div class="analysis-box">
+  <h3>🧠 Data Analysis</h3>
+
+  <div class="analysis-row">
+    <span>Total Events</span>
+    <span id="totalEvents">--</span>
+  </div>
+
+  <div class="analysis-row">
+    <span>Allowed</span>
+    <span id="allowedCount">--</span>
+  </div>
+
+  <div class="analysis-row">
+    <span>Blocked</span>
+    <span id="blockedCount">--</span>
+  </div>
+
+  <div class="analysis-row">
+    <span>Status</span>
+    <span id="analysisStatus">--</span>
+  </div>
+</div>
+
+<!-- 📊 Advanced Analytics -->
+<div class="powerbi-section">
+  <h3 class="ana-text">📊 Hushh global Privacy Analytics</h3>
+
+  <iframe 
+    title="Power BI Dashboard"
+    width="100%" 
+    height="400"
+    src="https://app.powerbi.com/reportEmbed?reportId=ef1b6655-8eca-486e-855a-781faa866752&autoAuth=true&ctid=dc448932-1d38-4ac5-85e3-c35a248a9247"
+    frameborder="0"
+    allowFullScreen="true">
+  </iframe>
+</div>
+
+<script>
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    window.location.href = "/login.html";
+  }
+
+  fetch("/dashboard", {
+    headers: {
+      Authorization: "Bearer " + token,
+    },
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.message === "Invalid token") {
+        window.location.href = "/login.html";
+      } else {
+        document.getElementById("email").innerText = data.user.email;
+        document.getElementById("username").innerText = data.user.username || "N/A";
+      }
+    });
+
+  function logout() {
+    localStorage.removeItem("token");
+    window.location.href = "/login.html";
+  }
+
+  // 📊 Sample Dataset
+const sampleData = [
+  { type: "Email Access", time: "10:30 AM", status: "Allowed" },
+  { type: "Activity Tracking", time: "11:00 AM", status: "Blocked" },
+  { type: "Login Alert", time: "12:15 PM", status: "Sent" },
+  { type: "Email Access", time: "1:00 PM", status: "Allowed" },
+  { type: "Activity Tracking", time: "2:30 PM", status: "Blocked" }
+];
+
+// 🔥 Render Logs
+function renderLogs() {
+  const container = document.getElementById("logContainer");
+  container.innerHTML = "";
+
+  sampleData.forEach(log => {
+    const div = document.createElement("div");
+    div.className = "log-item";
+
+    div.innerHTML = `
+      <span>${log.type}</span>
+      <span>${log.status}</span>
+    `;
+
+    container.appendChild(div);
+  });
+}
+
+// 🧠 Analysis Logic
+function analyzeData() {
+  let total = sampleData.length;
+  let allowed = sampleData.filter(d => d.status === "Allowed").length;
+  let blocked = sampleData.filter(d => d.status === "Blocked").length;
+
+  document.getElementById("totalEvents").innerText = total;
+  document.getElementById("allowedCount").innerText = allowed;
+  document.getElementById("blockedCount").innerText = blocked;
+
+  let status = "";
+
+  if (blocked > allowed) {
+    status = "🔐 Strong Privacy";
+  } else if (allowed > blocked) {
+    status = "⚠️ High Exposure";
+  } else {
+    status = "🔍 Balanced";
+  }
+
+  document.getElementById("analysisStatus").innerText = status;
+}
+
+// 🚀 Run
+renderLogs();
+analyzeData();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+/* 🔥 Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* 🌌 Background */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a, #7c3aed);
+  color: white;
+}
+
+/* 🔝 Header */
+.header {
+  width: 100%;
+  padding: 20px 40px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Title */
+.header h2 {
+  font-size: 24px;
+}
+
+/* Logout Button */
+.header button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.header button:hover {
+  transform: scale(1.05);
+}
+
+/* 📦 Center Container */
+.main-container {
+  display: flex;
+  justify-content: flex start;
+  align-items: center;
+  padding: 40px 20px;
+  margin-left:40px;
+}
+
+/* 🧊 Card */
+.card {
+  width: 100%;
+  max-width: 400px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+
+  border-radius: 20px;
+  padding: 30px;
+
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Info Rows */
+.info {
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Label */
+.label {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* Value */
+.value {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* 📱 Responsive */
+@media (max-width: 600px) {
+  .header {
+    padding: 15px 20px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
+
+/* 📊 Logs Section */
+.insight-box {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  margin:40px;
+}
+
+.log-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.log-item {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+}
+
+/* 🧠 Analysis Section */
+.analysis-box {
+  margin-top: 25px;
+  padding: 20px;
+  border-radius: 18px;
+  margin:40px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  margin:40px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.analysis-row {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 12px;
+  margin-top: 10px;
+
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+}
+
+.powerbi-section {
+  margin-top: 30px;
+  padding: 20px;
+  border-radius: 18px;
+  margin:40px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.powerbi-section iframe {
+  margin-top: 15px;
+  border-radius: 10px;
+}
+
+.ana-text{
+  text-align:center;
+}

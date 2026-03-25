@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUSHH SECURE - Advanced</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#050816;color:#fff;overflow-x:hidden}
+
+/* Background */
+.bg{
+  position:fixed;
+  width:100%;height:100%;
+  background:radial-gradient(circle at 20% 20%,#00ffd533,transparent),
+             radial-gradient(circle at 80% 80%,#0077ff33,transparent),
+             #050816;
+  z-index:-1;
+}
+
+.logo{
+  position:absolute;top:20px;left:20px;
+  border:1px solid #00ffd5;
+  padding:10px 18px;border-radius:12px;
+  color:#00ffd5;font-weight:600;letter-spacing:2px;
+  box-shadow:0 0 15px #00ffd5aa;
+  margin-top:15px;
+}
+
+.container{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding:40px 20px;
+}
+
+.title{
+  font-size:2.0rem;color:white;margin-bottom:50px;
+}
+
+.cards{
+  display:flex;gap:25px;flex-wrap:wrap;justify-content:center;
+}
+
+.card{
+  width:240px;height:300px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(15px);
+  box-shadow:0 10px 40px rgba(0,0,0,.7);
+  padding:20px;
+  position:relative;
+  overflow:hidden;
+  transition:.4s;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 0 30px #00ffd5aa;
+}
+
+.slide{
+  position:absolute;
+  width:100%;height:100%;
+  top:0;left:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  opacity:0;
+  transform:translateX(100%);
+  transition:0.6s;
+}
+
+.slide.active{
+  opacity:1;
+  transform:translateX(0);
+}
+
+.slide img{
+  width:70px;margin-bottom:10px;
+}
+
+.slide h3{color:#00ffd5;margin-bottom:8px}
+
+.dots{
+  position:absolute;bottom:10px;
+  display:flex;gap:5px;
+}
+
+.dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#aaa;
+}
+
+.dot.active{background:#00ffd5}
+
+@media(max-width:768px){
+  .cards{flex-direction:column}
+}
+
+hushh-flow-wrapper{
+  padding:40px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.hushh-flow-title{
+  font-size:2.0rem;
+  color:white;
+  margin-bottom:40px;
+  text-align:center;
+  margin-top:20px;
+}
+
+.hushh-flow-track{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.hushh-node{
+  width:220px;
+  min-height:160px;
+  background:rgba(255,255,255,0.05);
+  border-radius:20px;
+  padding:20px;
+  text-align:center;
+  backdrop-filter:blur(12px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.6);
+  transition:0.4s;
+  position:relative;
+}
+
+.hushh-node:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 0 25px #00ffd5aa;
+}
+
+.hushh-node h3{color:#00ffd5;margin-bottom:10px}
+.hushh-node p{font-size:13px;color:#ccc}
+
+.hushh-arrow{
+  font-size:28px;
+  color:#00ffd5;
+  animation:hushhPulse 1.5s infinite;
+}
+
+@keyframes hushhPulse{
+  0%{opacity:0.3}
+  50%{opacity:1}
+  100%{opacity:0.3}
+}
+
+/* dynamic highlight */
+.hushh-active{
+  border:1px solid #00ffd5;
+  box-shadow:0 0 30px #00ffd5;
+}
+
+.center-align{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    margin-top:40px;
+}
+/* responsive */
+@media(max-width:768px){
+  .hushh-flow-track{flex-direction:column}
+  .hushh-arrow{transform:rotate(90deg)}
+}
+.btn{
+  margin-top:60px;
+  padding:14px 35px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(135deg,#00ffd5,#00aaff);
+  color:#000;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 5px 25px #00ffd5aa;
+}
+
+.btn:hover{transform:scale(1.1)}
+
+.btn.clicked{
+  animation:clickAnim .5s ease;
+}
+</style>
+</head>
+
+<body>
+<div class="bg mt-5"></div>
+<div class="logo">HUSHH SECURE</div>
+
+<div class="container">
+<h1 class="title mt-3">SECURITY & PROTECTION | CONSENT & CONTROL</h1>
+
+<div class="cards mt-5"></div>
+
+<div class="hushh-flow-wrapper">
+<h1 class="hushh-flow-title">DATA → CONTROL FLOW</h1>
+
+<div class="hushh-flow-track" id="flow">
+
+<div class="hushh-node"> 
+  <h3>Surveillance</h3>
+  <p>Your data is constantly tracked.</p>
+</div>
+
+<div class="hushh-arrow">➡</div>
+
+<div class="hushh-node">
+  <h3>Awareness</h3>
+  <p>Understand data collection.</p>
+</div>
+
+<div class="hushh-arrow">➡</div>
+
+<div class="hushh-node">
+  <h3>Consent</h3>
+  <p>You control permissions.</p>
+</div>
+
+<div class="hushh-arrow">➡</div>
+
+<div class="hushh-node">
+  <h3>Privacy</h3>
+  <p>Data is protected by default.</p>
+</div>
+
+<div class="hushh-arrow">➡</div>
+
+<div class="hushh-node">
+  <h3>Security</h3>
+  <p>Encrypted and secured systems.</p>
+</div>
+
+<div class="hushh-arrow">➡</div>
+
+<div class="hushh-node">
+  <h3>Control</h3>
+  <p>Full ownership of your data.</p>
+</div>
+
+</div>
+<div class="center-align"><button class="btn" onclick="handleClickk(this)">Continue</button></div>
+
+
+</div>
+
+<!-- Card Template -->
+<script>
+const data = [
+  [
+    {img:"https://cdn-icons-png.flaticon.com/512/3064/3064197.png",title:"Privacy First",desc:"Your data belongs to you."},
+    {img:"https://cdn-icons-png.flaticon.com/512/565/565547.png",title:"No Tracking",desc:"We don’t track users."},
+    {img:"https://cdn-icons-png.flaticon.com/512/1828/1828919.png",title:"Control",desc:"You decide everything."},
+    {img:"https://cdn-icons-png.flaticon.com/512/2913/2913465.png",title:"Transparency",desc:"Clear data usage."}
+  ],
+  [
+    {img:"https://cdn-icons-png.flaticon.com/512/483/483408.png",title:"Security",desc:"Strong encryption."},
+    {img:"https://cdn-icons-png.flaticon.com/512/3064/3064197.png",title:"Safe",desc:"Protected storage."},
+    {img:"https://cdn-icons-png.flaticon.com/512/565/565547.png",title:"Private",desc:"No leaks."},
+    {img:"https://cdn-icons-png.flaticon.com/512/1828/1828919.png",title:"Trusted",desc:"Reliable system."}
+  ],
+  [
+    {img:"https://cdn-icons-png.flaticon.com/512/1041/1041916.png",title:"Consent",desc:"User permissions."},
+    {img:"https://cdn-icons-png.flaticon.com/512/2913/2913465.png",title:"Choice",desc:"Opt-in control."},
+    {img:"https://cdn-icons-png.flaticon.com/512/3064/3064197.png",title:"Freedom",desc:"User rights."},
+    {img:"https://cdn-icons-png.flaticon.com/512/565/565547.png",title:"Awareness",desc:"Know your data."}
+  ],
+  [
+    {img:"https://cdn-icons-png.flaticon.com/512/1041/1041916.png",title:"Insights",desc:"Smart analytics."},
+    {img:"https://cdn-icons-png.flaticon.com/512/2913/2913465.png",title:"AI",desc:"Secure AI."},
+    {img:"https://cdn-icons-png.flaticon.com/512/3064/3064197.png",title:"Automation",desc:"Efficient flow."},
+    {img:"https://cdn-icons-png.flaticon.com/512/565/565547.png",title:"Optimization",desc:"Better results."}
+  ],
+  [
+    {img:"https://cdn-icons-png.flaticon.com/512/1828/1828919.png",title:"Future",desc:"Next-gen privacy."},
+    {img:"https://cdn-icons-png.flaticon.com/512/3064/3064197.png",title:"Innovation",desc:"Modern tech."},
+    {img:"https://cdn-icons-png.flaticon.com/512/565/565547.png",title:"Growth",desc:"Scalable system."},
+    {img:"https://cdn-icons-png.flaticon.com/512/2913/2913465.png",title:"Vision",desc:"Secure future."}
+  ]
+];
+
+window.onload = () => {
+  const container = document.querySelector('.cards');
+
+  data.forEach((slidesData, index) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    slidesData.forEach((s, i) => {
+      const slide = document.createElement('div');
+      slide.className = 'slide';
+      if(i===0) slide.classList.add('active');
+
+      slide.innerHTML = `
+        <img src="${s.img}" />
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+      `;
+
+      card.appendChild(slide);
+    });
+
+    let current = 0;
+    let interval;
+
+    card.addEventListener('mouseenter', () => {
+      interval = setInterval(() => {
+        const slides = card.querySelectorAll('.slide');
+        slides[current].classList.remove('active');
+        current = (current + 1) % slides.length;
+        slides[current].classList.add('active');
+      }, 850);
+    });
+
+    card.addEventListener('mouseleave', () => {
+      clearInterval(interval);
+    });
+
+    container.appendChild(card);
+  });
+};
+
+const nodes = document.querySelectorAll('.hushh-node');
+let index = 0;
+
+function animateFlow(){
+  nodes.forEach(n=>n.classList.remove('hushh-active'));
+  nodes[index].classList.add('hushh-active');
+  index = (index+1) % nodes.length;
+}
+
+setInterval(animateFlow,1500);
+
+function handleClickk(btn){
+  btn.classList.add("clicked");
+  setTimeout(()=>{
+    btn.classList.remove("clicked");
+    window.location.href = "register.html";
+  },500);
+}
+</script>
+
+</div>
+</div>
+
+</body>
+</html>
